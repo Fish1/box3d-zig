@@ -1,18 +1,21 @@
 const std = @import("std");
+const Translator = @import("translate_c").Translator;
 
 pub fn getModule(b: *std.Build, target: std.Build.ResolvedTarget, optimize: std.builtin.Optimize) *std.Build.Module {
     if (b.modules.contains("box3d")) {
         return b.modules.get("box3d").?;
     }
 
+    const translate_c = b.dependency("translate_c", .{});
     const box3d_dependency = b.dependency("box3d", .{});
-    const box3d_c = b.addTranslateC(.{
-        .root_source_file = box3d_dependency.path("include/box3d/box3d.h"),
-        .link_libc = true,
-        .optimize = optimize,
+
+    const box3d_c: Translator = .init(translate_c, .{
+        .c_source_file = box3d_dependency.path("include/box3d/box3d.h"),
         .target = target,
+        .optimize = optimize,
+        .link_libc = true,
     });
-    const box3d_module = box3d_c.addModule("box3d");
+    const box3d_module = box3d_c.mod;
     box3d_module.addIncludePath(box3d_dependency.path("include"));
     box3d_module.addIncludePath(box3d_dependency.path("src"));
     box3d_module.addCSourceFiles(.{
@@ -70,6 +73,7 @@ pub fn getModule(b: *std.Build, target: std.Build.ResolvedTarget, optimize: std.
             "spherical_joint.c",
             "table.c",
             "timer.c",
+            "tire_joint.c",
             "triangle_manifold.c",
             "types.c",
             "weld_joint.c",

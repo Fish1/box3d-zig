@@ -3,8 +3,12 @@
     .version = "0.0.1",
     .dependencies = .{
         .box3d = .{
-            .url = "git+https://github.com/erincatto/box3d?ref=main#e48b902fee415262a1b3c8cf6e8f61049f3fbf2d",
-            .hash = "N-V-__8AAO6K0wATgp1gP0bi5qNTKTb1OzymMsvQoel_8JI1",
+            .url = "git+https://github.com/erincatto/box3d?ref=main#c49bcc63b0a4adabab43042cdcafd6cf9d5cedf3",
+            .hash = "N-V-__8AAPyr1gDU54WmWu23HEkhYRpOPasPHnNPWqpJUpMe",
+        },
+        .translate_c = .{
+            .url = "git+https://codeberg.org/ziglang/translate-c?ref=zig-0.17.x#cfac21f3199b2b02ce3fd7db652aa456421fe4ab",
+            .hash = "translate_c-2.0.2-Q_BUWvBNBwDnyehSiuAJmdFcMYHYGA-Jc3KiYdrV2Dqx",
         },
     },
     .minimum_zig_version = "0.17.0",
