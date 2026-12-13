@@ -15,10 +15,10 @@ pub fn getModule(b: *std.Build, target: std.Build.ResolvedTarget, optimize: std.
         .optimize = optimize,
         .link_libc = true,
     });
-    const box3d_module = box3d_c.mod;
-    box3d_module.addIncludePath(box3d_dependency.path("include"));
-    box3d_module.addIncludePath(box3d_dependency.path("src"));
-    box3d_module.addCSourceFiles(.{
+    // const box3d_module = box3d_c.mod;
+    box3d_c.mod.addIncludePath(box3d_dependency.path("include"));
+    box3d_c.mod.addIncludePath(box3d_dependency.path("src"));
+    box3d_c.mod.addCSourceFiles(.{
         .root = box3d_dependency.path("src"),
         .language = .c,
         .flags = &.{
@@ -84,7 +84,16 @@ pub fn getModule(b: *std.Build, target: std.Build.ResolvedTarget, optimize: std.
         },
     });
 
-    return box3d_module;
+    const module = b.addModule("box3d", .{
+        .root_source_file = box3d_c.output_file,
+        .target = target,
+        .optimize = optimize,
+        .imports = &.{
+            .{ .name = "box3d", .module = box3d_c.mod },
+        },
+    });
+
+    return module;
 }
 
 pub fn build(b: *std.Build) void {
