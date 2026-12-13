@@ -15,7 +15,6 @@ pub fn getModule(b: *std.Build, target: std.Build.ResolvedTarget, optimize: std.
         .optimize = optimize,
         .link_libc = true,
     });
-    // const box3d_module = box3d_c.mod;
     box3d_c.mod.addIncludePath(box3d_dependency.path("include"));
     box3d_c.mod.addIncludePath(box3d_dependency.path("src"));
     box3d_c.mod.addCSourceFiles(.{
